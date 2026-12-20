@@ -1,0 +1,9 @@
+{
+ "title":"Example Aether Site",
+ "path":"/",
+ "blocks":[
+  {"type":"heading","text":"Built with AetherStudio","level":1,"class":"hero-title"},
+  {"type":"text","text":"Content lives in readable JSON and exports to plain HTML.","class":"intro"}
+ ],
+ "extra":{}
+}
