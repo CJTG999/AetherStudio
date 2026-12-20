@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101116">
+  <title>AetherStudio</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="AetherStudio home"><span class="brand-mark">A</span><span>Aether<span class="brand-light">Studio</span></span></a>
+    <div class="project-name"><span class="status-dot"></span><span id="projectTitle">Untitled website</span><span class="saved-label" id="saveStatus">All changes saved</span></div>
+    <div class="top-actions">
+      <button class="button subtle" id="previewButton">Preview</button>
+      <button class="button primary" id="exportButton">Export HTML ↗</button>
+    </div>
+  </header>
+  <main class="workspace">
+    <aside class="left-panel">
+      <div class="panel-heading"><span>BUILD</span><span class="muted">01</span></div>
+      <section class="panel-section">
+        <div class="section-title">Add elements</div>
+        <div class="add-grid">
+          <button class="add-tile" data-add="heading"><span class="tile-icon">T</span><span>Heading</span><small>Title text</small></button>
+          <button class="add-tile" data-add="text"><span class="tile-icon">¶</span><span>Paragraph</span><small>Body copy</small></button>
+          <button class="add-tile" data-add="button"><span class="tile-icon">↗</span><span>Button</span><small>Call to action</small></button>
+          <button class="add-tile" data-add="image"><span class="tile-icon">▧</span><span>Image</span><small>Image URL</small></button>
+          <button class="add-tile" data-add="spacer"><span class="tile-icon">↕</span><span>Spacer</span><small>Vertical space</small></button>
+          <button class="add-tile" data-add="divider"><span class="tile-icon">—</span><span>Divider</span><small>Section break</small></button>
+        </div>
+      </section>
+      <section class="panel-section layers-section">
+        <div class="section-title">Page layers <span id="layerCount" class="count">0</span></div>
+        <div id="layers" class="layers"></div>
+      </section>
+      <div class="left-footer"><span class="footer-orb"></span> AetherStudio <span class="version">WEB EDITION</span></div>
+    </aside>
+    <section class="canvas-area">
+      <div class="canvas-toolbar">
+        <div class="breadcrumbs">Pages <span>/</span> <strong>Home</strong></div>
+        <div class="device-switch" aria-label="Preview width">
+          <button class="device active" data-width="desktop" title="Desktop">▰</button>
+          <button class="device" data-width="tablet" title="Tablet">▯</button>
+          <button class="device" data-width="mobile" title="Mobile">▯</button>
+        </div>
+        <div class="zoom-label">100%</div>
+      </div>
+      <div class="canvas-scroll">
+        <div class="site-frame" id="siteFrame">
+          <div class="site-nav"><div class="site-logo">NORTHSTAR<span>.</span></div><div class="site-nav-links"><span>About</span><span>Work</span><span>Contact</span></div></div>
+          <div id="canvas" class="canvas-content"></div>
+          <div class="site-bottom">Made with AetherStudio</div>
+        </div>
+      </div>
+      <div class="canvas-hint"><span class="hint-dot"></span> Select an element on the canvas to edit it</div>
+    </section>
+    <aside class="right-panel">
+      <div class="panel-heading"><span>INSPECTOR</span><span class="muted">02</span></div>
+      <div id="inspector" class="inspector">
+        <div class="empty-inspector"><div class="empty-icon">⌁</div><h3>Nothing selected</h3><p>Select an element on your page or add a new one to start editing.</p></div>
+      </div>
+      <div class="right-footer"><button id="resetButton" class="reset-button">↺ Reset demo project</button></div>
+    </aside>
+  </main>
+  <div id="toast" class="toast" role="status"></div>
+  <div id="previewOverlay" class="preview-overlay" hidden>
+    <div class="preview-header"><strong>Live preview</strong><button id="closePreview" class="button subtle">Close preview ✕</button></div>
+    <iframe id="previewFrame" title="Website preview"></iframe>
+  </div>
+  <script src="./app.js"></script>
+</body>
+</html>
