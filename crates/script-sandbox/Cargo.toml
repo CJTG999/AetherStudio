@@ -1,0 +1,4 @@
+[package]
+name="aether-script-sandbox"
+version.workspace=true
+edition.workspace=true
