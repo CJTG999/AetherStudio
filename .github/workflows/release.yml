@@ -31,7 +31,7 @@ jobs:
 
       - name: Build web app
         working-directory: crates/builder-shell
-        run: dx build --platform web --release --out-dir ../../dist
+        run: dx build --platform web --release
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
