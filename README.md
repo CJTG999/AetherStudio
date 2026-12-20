@@ -1,36 +1,36 @@
 # AetherStudio
-Rust workspace starter for a local-first visual site builder. Readable project files are the source of truth; canvas and export are derived views.
+Rust + Dioxus browser-based visual site builder starter. For now, AetherStudio is built and deployed as a web app on GitHub Pages only; native desktop packaging is deferred.
 
 ## Architecture
 - `core-model`: AST/IR, page/block schemas, validation, history
 - `vfs-sync`: filesystem read/write, change detection, conflict foundation
 - `compiler-export`: semantic HTML and static output
 - `script-sandbox`: preview CSP policy and imported-code checks
-- `builder-shell`: Dioxus desktop editor shell
-- `cli-packager`: check/export CLI and release automation
+- `builder-shell`: Dioxus web editor shell
+- `cli-packager`: check/export CLI foundation (not part of the browser build)
 
 Data flow: project files -> parser -> validated model -> canvas/inspector; canvas command -> model -> serialize to project files; compiler -> dist/. Sync should transition Clean -> ExternalChanged/CanvasChanged -> Conflict if both changed -> Resolved -> Clean.
 
 Security: custom site JavaScript belongs in exported pages or an isolated preview iframe, never the privileged editor origin. CSP/iframe isolation reduces risk but is not a perfect sandbox.
 
-## Milestones
-- M1 core schemas, parser/serializer, validation and tests
-- M2 native/browser VFS, watcher, hash comparison, diff/conflict resolution and diagnostics
-- M3 HTML/CSS/JS exporter, repeaters, assets, routing and SEO
-- M4 canvas selection, drag/drop, inspector, layers, code pane, breakpoints and preview
-- M5 Tauri/native packaging, CLI, Git integration, release matrix and signing
+## Web build
+GitHub Actions builds the Dioxus app for `wasm32-unknown-unknown` and deploys the generated static site to GitHub Pages on pushes to `main` and manual workflow dispatch.
 
-## Build
-Install Rust via rustup. Desktop Dioxus requires WebView2 on Windows, system WebKit on macOS, and WebKitGTK development packages on Linux.
+To build locally:
 ```sh
-cargo test --workspace
-cargo run -p aether-cli -- check ./example-site
-cargo run -p aether-cli -- export ./example-site ./example-site/dist
-cargo run -p aether-builder
 rustup target add wasm32-unknown-unknown
-cargo check --target wasm32-unknown-unknown -p aether-core
+cargo install dioxus-cli --version 0.6.3 --locked
+cd crates/builder-shell
+dx build --platform web --release --out-dir ../../dist
 ```
 
-Targets: Windows x64 MSVC, macOS Apple Silicon and Intel, Linux x64 GNU, and browser WASM. Native runners are recommended for macOS universal builds/signing/notarization and platform installers. A desktop WebView build and browser-hosted WASM studio are separate deployment profiles.
+Enable GitHub Pages for the repository with **GitHub Actions** as its deployment source in Settings > Pages. Native builds and installers are intentionally disabled for now.
 
-Trade-offs: serde_json doesn't preserve comments/whitespace; a format-preserving editor is needed for true lossless edits. Native WebViews differ. Rust speeds model and compiler logic, while browser CSS/DOM remains the canvas renderer. Cross-compiling libraries is easier than packaging/signing full desktop apps.
+## Milestones
+- M1 core schemas, parser/serializer, validation and tests
+- M2 browser VFS, change detection, hash comparison, diff/conflict resolution and diagnostics
+- M3 HTML/CSS/JS exporter, repeaters, assets, routing and SEO
+- M4 canvas selection, drag/drop, inspector, layers, code pane, breakpoints and preview
+- M5 native packaging and desktop release targets (later)
+
+Trade-offs: serde_json doesn't preserve comments/whitespace; a format-preserving editor is needed for true lossless edits. Rust speeds model and compiler logic, while browser CSS/DOM remains the canvas renderer.
