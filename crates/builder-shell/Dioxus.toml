@@ -1,11 +1,12 @@
 [application]
 name = "aether-builder"
 default_platform = "web"
-out_dir = "dist"
+out_dir = "../../dist"
 asset_dir = "public"
 
 [web.app]
 title = "AetherStudio"
+base_path = "AetherStudio"
 
 [web.watcher]
 reload_html = true
