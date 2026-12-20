@@ -1,0 +1,10 @@
+[package]
+name="aether-cli"
+version.workspace=true
+edition.workspace=true
+[[bin]]
+name="aether"
+path="src/main.rs"
+[dependencies]
+aether-core={path="../core-model"}
+aether-export={path="../compiler-export"}
