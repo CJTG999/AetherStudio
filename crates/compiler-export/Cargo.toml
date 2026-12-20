@@ -1,0 +1,6 @@
+[package]
+name="aether-export"
+version.workspace=true
+edition.workspace=true
+[dependencies]
+aether-core={path="../core-model"}
